@@ -1,10 +1,10 @@
-package io.github.ialexvoss.sjwfixes.client.combat;
+package com.mamoru.sjmamoru.client.combat;
 
 import com.shioh.sengoku.item.TantoItem;
-import io.github.ialexvoss.sjwfixes.client.posture.PostureClientState;
-import io.github.ialexvoss.sjwfixes.combat.StealthMultipliers;
-import io.github.ialexvoss.sjwfixes.combat.TantoFinisher;
-import io.github.ialexvoss.sjwfixes.combat.TargetRank;
+import com.mamoru.sjmamoru.client.posture.PostureClientState;
+import com.mamoru.sjmamoru.combat.StealthMultipliers;
+import com.mamoru.sjmamoru.combat.TantoFinisher;
+import com.mamoru.sjmamoru.combat.TargetRank;
 import java.math.BigDecimal;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -26,25 +26,25 @@ public final class TantoTooltip {
       if (stack.getItem() instanceof TantoItem) {
          List<Component> tooltip = event.getToolTip();
          int at = tooltip.isEmpty() ? 0 : 1;
-         tooltip.add(at, Component.translatable("sjw_fixes.tooltip.tanto.weakened").withStyle(ChatFormatting.GRAY));
+         tooltip.add(at, Component.translatable("sj_mamoru_addon.tooltip.tanto.weakened").withStyle(ChatFormatting.GRAY));
          if (PostureClientState.fed()) {
             float multiplier = StealthMultipliers.of(stack);
             float elite = 1.0F + (multiplier - 1.0F) * TargetRank.ELITE.bonusScale;
             float boss = 1.0F + (multiplier - 1.0F) * TargetRank.BOSS.bonusScale;
             tooltip.add(
                at + 1,
-               Component.translatable("sjw_fixes.tooltip.tanto.stealth", new Object[]{format(multiplier), format(elite), format(boss)})
+               Component.translatable("sj_mamoru_addon.tooltip.tanto.stealth", new Object[]{format(multiplier), format(elite), format(boss)})
                   .withStyle(ChatFormatting.GOLD)
             );
             tooltip.add(
                at + 2,
-               Component.translatable("sjw_fixes.tooltip.tanto.boss_crit", new Object[]{Math.round(TantoFinisher.bossCritBreakChance(stack) * 100.0F)})
+               Component.translatable("sj_mamoru_addon.tooltip.tanto.boss_crit", new Object[]{Math.round(TantoFinisher.bossCritBreakChance(stack) * 100.0F)})
                   .withStyle(ChatFormatting.GRAY)
             );
             float fullBreak = TantoFinisher.bossBreakChance(stack);
             Component finish = fullBreak < 0.0F
-               ? Component.translatable("sjw_fixes.tooltip.tanto.finish_elite")
-               : Component.translatable("sjw_fixes.tooltip.tanto.finish_boss", new Object[]{format(multiplier), Math.round(fullBreak * 100.0F)});
+               ? Component.translatable("sj_mamoru_addon.tooltip.tanto.finish_elite")
+               : Component.translatable("sj_mamoru_addon.tooltip.tanto.finish_boss", new Object[]{format(multiplier), Math.round(fullBreak * 100.0F)});
             tooltip.add(at + 3, finish.copy().withStyle(ChatFormatting.RED));
          }
       }

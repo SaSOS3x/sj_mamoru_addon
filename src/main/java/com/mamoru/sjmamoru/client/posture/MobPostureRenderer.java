@@ -1,9 +1,9 @@
-package io.github.ialexvoss.sjwfixes.client.posture;
+package com.mamoru.sjmamoru.client.posture;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import io.github.ialexvoss.sjwfixes.SjwFixes;
-import io.github.ialexvoss.sjwfixes.client.SjwClientConfig;
+import com.mamoru.sjmamoru.SjwFixes;
+import com.mamoru.sjmamoru.client.SjwClientConfig;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -99,7 +99,7 @@ public final class MobPostureRenderer {
             if (!(vis <= 0.0F)) {
                if (!logged) {
                   logged = true;
-                  SjwFixes.LOG.info("[sjw_fixes] mob posture bars: first bar above {} (range {} blocks, up to {} mobs)", new Object[]{mob.getType(), 16, 8});
+                  SjwFixes.LOG.info("[sj_mamoru_addon] mob posture bars: first bar above {} (range {} blocks, up to {} mobs)", new Object[]{mob.getType(), 16, 8});
                }
 
                PoseStack pose = event.getPoseStack();

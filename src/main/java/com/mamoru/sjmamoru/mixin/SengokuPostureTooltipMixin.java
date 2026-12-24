@@ -1,7 +1,7 @@
-package io.github.ialexvoss.sjwfixes.mixin;
+package com.mamoru.sjmamoru.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
-import io.github.ialexvoss.sjwfixes.client.combat.PostureDamageTooltip;
+import com.mamoru.sjmamoru.client.combat.PostureDamageTooltip;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;

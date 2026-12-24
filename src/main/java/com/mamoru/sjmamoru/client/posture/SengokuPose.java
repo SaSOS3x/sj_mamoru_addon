@@ -1,4 +1,4 @@
-package io.github.ialexvoss.sjwfixes.client.posture;
+package com.mamoru.sjmamoru.client.posture;
 
 import com.shioh.sengoku.entity.SengokuBlockingPoseEntity;
 import net.minecraft.world.entity.Entity;

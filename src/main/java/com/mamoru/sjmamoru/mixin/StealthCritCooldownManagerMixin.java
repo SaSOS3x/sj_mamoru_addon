@@ -1,8 +1,8 @@
-package io.github.ialexvoss.sjwfixes.mixin;
+package com.mamoru.sjmamoru.mixin;
 
 import com.shioh.sengoku.entity.ai.WeaponBlockGoal;
-import io.github.ialexvoss.sjwfixes.SjwFixes;
-import io.github.ialexvoss.sjwfixes.combat.GuardBreakCrit;
+import com.mamoru.sjmamoru.SjwFixes;
+import com.mamoru.sjmamoru.combat.GuardBreakCrit;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
@@ -31,14 +31,14 @@ public abstract class StealthCritCooldownManagerMixin {
             if (target instanceof Mob mob && !player.level().isClientSide() && sjw$inCombat(mob) && !sjw$announcedCombat) {
                sjw$announcedCombat = true;
                SjwFixes.LOG
-                  .info("[sjw_fixes] stealth: a target that is already in combat (a target, a recent attacker or a recent player attacker) no longer counts as a backstab; first: {}", mob.getType());
+                  .info("[sj_mamoru_addon] stealth: a target that is already in combat (a target, a recent attacker or a recent player attacker) no longer counts as a backstab; first: {}", mob.getType());
             }
 
             cir.setReturnValue(false);
          } else if (!sjw$isBehind(player, target)) {
             if (!sjw$announced) {
                sjw$announced = true;
-               SjwFixes.LOG.info("[sjw_fixes] stealth: a hit from the front no longer counts as a stealth hit (SJ never checked which way the target faces)");
+               SjwFixes.LOG.info("[sj_mamoru_addon] stealth: a hit from the front no longer counts as a stealth hit (SJ never checked which way the target faces)");
             }
 
             cir.setReturnValue(false);

@@ -27,14 +27,14 @@ migration plan are described in `DIFFERENCES.md` / `PATCH_NOTES.md` / `CLASSIFIC
 belongs to Sengoku Jidai lives in this addon (on the physical client only):
 
 - `client/posture/*` — `PostureBridge`, `PostureClientState`, `PostureHud`, `PostureStyle`,
-  `MobPostureRenderer`, `SengokuPose`; the HUD layer is `sjw_fixes:posture_bar` and the texture
-  is `assets/sjw_fixes/textures/gui/posture_bar.png`;
+  `MobPostureRenderer`, `SengokuPose`; the HUD layer is `sj_mamoru_addon:posture_bar` and the texture
+  is `assets/sj_mamoru_addon/textures/gui/posture_bar.png`;
 - `client/combat/PostureDamageTooltip`, `client/combat/TantoTooltip`;
 - mixins `SengokuPoiseMeterMixin` (hides Sengoku's own poise meter) and
   `SengokuPostureTooltipMixin` (real posture damage in the item tooltip), listed under `client`
-  in `sjw_fixes.mixins.json`;
-- config `config/sjw_fixes-client.toml`: `postureBars` and `mobPostureBars` (both default true);
-- lang keys `sjw_fixes.tooltip.tanto.*`.
+  in `sj_mamoru_addon.mixins.json`;
+- config `config/sj_mamoru_addon-client.toml`: `postureBars` and `mobPostureBars` (both default true);
+- lang keys `sj_mamoru_addon.tooltip.tanto.*`.
 
 `ClientSetup` is invoked from `SjwFixes` only when `FMLEnvironment.dist.isClient()`; the server
 side of the posture network stays in `SjwFixes` (`PostureNet`, `PlayerPostureWatch`) as before.
@@ -73,10 +73,13 @@ moved to those repositories.
   0.9.0+ is only Distant Horizons + Chunky. `sjw_client` 0.8.1's posture classes/keys/texture
   are not used any more.
 - Boss/elite tags used by LimbDamage now live in `limbdamage` (`dev`).
-- Current runtime modid is still `sjw_fixes` (rename to `sj_mamoru_addon` is R8-5); the built
-  jar is `dist/sjw_fixes-0.20.0-patched.jar` (SHA-256
-  `a2276b392a6941b6a6fb7164b423191e7308d46d6ea80f12c1239783783afaa8`), with backstab patch and
-  the moved client classes. Source of the changes: `src/main/java/io/github/ialexvoss/sjwfixes/`
-  (`SjwFixes.java`, `client/*`, two client mixins) and `src/main/resources/`.
+- **Renamed in Round 13 (R8-5):** runtime modid is now `sj_mamoru_addon`, version **0.21.0**,
+  Java package `com.mamoru.sjmamoru` (main class `SjwFixes`), mixins config
+  `sj_mamoru_addon.mixins.json`, assets `assets/sj_mamoru_addon/*`, config
+  `config/sj_mamoru_addon-client.toml`, HUD layer `sj_mamoru_addon:posture_bar`, lang keys
+  `sj_mamoru_addon.tooltip.tanto.*`. Built jar: `dist/sj_mamoru_addon-0.21.0.jar` (SHA-256
+  `af280f8e42482e1354700b8b656d4e8acee72c0d62b424d1b650a9940e8ec6a4`), with backstab patch and
+  the moved client classes. Source of the changes: `src/main/java/com/mamoru/sjmamoru/`
+  (`SjwFixes.java`, `client/*`, three mixins) and `src/main/resources/`.
 - Made by Mamoru. See `DIFFERENCES.md` and `PATCH_NOTES.md` for the current diff from the
   original `sjw_fixes` 0.20.0.

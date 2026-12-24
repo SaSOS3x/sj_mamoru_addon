@@ -1,7 +1,0 @@
-{
-  "sjw_fixes.tooltip.tanto.weakened": "Deals more damage to weakened targets: in the back and after a guard break",
-  "sjw_fixes.tooltip.tanto.stealth": "Stealth and guard-break hit: weapon damage x%s (elite x%s, boss x%s), through armor",
-  "sjw_fixes.tooltip.tanto.boss_crit": "A crit on a boss breaks the blade: %s%% chance",
-  "sjw_fixes.tooltip.tanto.finish_boss": "Finishes elites at a third of their health; a boss at a third takes the full crit x%s, %s%% to break",
-  "sjw_fixes.tooltip.tanto.finish_elite": "Finishes elites at a third of their health; the full crit on a boss needs a diamond tanto or better"
-}

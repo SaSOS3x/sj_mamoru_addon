@@ -1,9 +1,9 @@
-package io.github.ialexvoss.sjwfixes.client.posture;
+package com.mamoru.sjmamoru.client.posture;
 
-import io.github.ialexvoss.sjwfixes.combat.TantoFinisher;
-import io.github.ialexvoss.sjwfixes.combat.TargetRank;
-import io.github.ialexvoss.sjwfixes.posture.PostureNet;
-import io.github.ialexvoss.sjwfixes.posture.PosturePayload;
+import com.mamoru.sjmamoru.combat.TantoFinisher;
+import com.mamoru.sjmamoru.combat.TargetRank;
+import com.mamoru.sjmamoru.posture.PostureNet;
+import com.mamoru.sjmamoru.posture.PosturePayload;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;

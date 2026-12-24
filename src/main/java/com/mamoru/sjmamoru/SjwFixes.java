@@ -1,15 +1,15 @@
-package io.github.ialexvoss.sjwfixes;
+package com.mamoru.sjmamoru;
 
 import com.mojang.logging.LogUtils;
-import io.github.ialexvoss.sjwfixes.client.ClientSetup;
-import io.github.ialexvoss.sjwfixes.combat.DifficultyScaling;
-import io.github.ialexvoss.sjwfixes.combat.GuardBreakCrit;
-import io.github.ialexvoss.sjwfixes.combat.VisualArmor;
-import io.github.ialexvoss.sjwfixes.mixin.PostureHandlerAccessor;
-import io.github.ialexvoss.sjwfixes.mixin.WeaponBlockGoalAccessor;
-import io.github.ialexvoss.sjwfixes.posture.PlayerPostureWatch;
-import io.github.ialexvoss.sjwfixes.posture.PostureNet;
-import io.github.ialexvoss.sjwfixes.posture.PostureSyncable;
+import com.mamoru.sjmamoru.client.ClientSetup;
+import com.mamoru.sjmamoru.combat.DifficultyScaling;
+import com.mamoru.sjmamoru.combat.GuardBreakCrit;
+import com.mamoru.sjmamoru.combat.VisualArmor;
+import com.mamoru.sjmamoru.mixin.PostureHandlerAccessor;
+import com.mamoru.sjmamoru.mixin.WeaponBlockGoalAccessor;
+import com.mamoru.sjmamoru.posture.PlayerPostureWatch;
+import com.mamoru.sjmamoru.posture.PostureNet;
+import com.mamoru.sjmamoru.posture.PostureSyncable;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
 import net.neoforged.bus.api.EventPriority;
@@ -30,9 +30,9 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent.Post;
 import org.slf4j.Logger;
 
-@Mod("sjw_fixes")
+@Mod("sj_mamoru_addon")
 public final class SjwFixes {
-   public static final String MOD_ID = "sjw_fixes";
+   public static final String MOD_ID = "sj_mamoru_addon";
    public static final Logger LOG = LogUtils.getLogger();
 
    public SjwFixes(IEventBus modBus, ModContainer container) {

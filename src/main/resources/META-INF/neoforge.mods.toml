@@ -3,9 +3,9 @@ loaderVersion = "[1,)"
 license = "GPL-3.0-only"
 
 [[mods]]
-modId = "sjw_fixes"
-version = "0.20.0"
-displayName = "SJW Fixes"
+modId = "sj_mamoru_addon"
+version = "0.21.0"
+displayName = "SJ Mamoru Addon"
 authors = "Mamoru"
 description = '''
 Server half of the Sengoku Jidai World pack: world generation, spawning and chunk loading fixes (mixins into Sengoku Jidai 2.1.5
@@ -14,8 +14,8 @@ Distant Horizons LOD downsampling rule for tree trunks and bamboo (DH builds its
 It also sends Sengoku's posture (player and mob concentration) to the clients for the bars of sjw_client, and fixes the single player
 bugs where a mob's posture ticked twice per game tick and a block on the client copy of the Warlord hid its bar. Combat: stealth hits
 count only from behind, and they and the first hit on a guard-broken enemy deal the hit's damage times a weapon multiplier (the
-smaller the weapon, the bigger) straight through armor, a half of the bonus on elites and a third on bosses (tags sjw_fixes:elites,
-sjw_fixes:bosses); a tanto finishes an elite at a third of its health and gives a boss there its full crit (diamond tanto or
+smaller the weapon, the bigger) straight through armor, a half of the bonus on elites and a third on bosses (tags sj_mamoru_addon:elites,
+sj_mamoru_addon:bosses); a tanto finishes an elite at a third of its health and gives a boss there its full crit (diamond tanto or
 better); a tanto crit on a boss may break the tanto (the better the tanto, the lower the chance), and a tanto breaks with dust in its
 colors; a melee crit pushes a boss back (an elite with half the push) through its knockback resistance; the Blades of the Kensei
 hit a blocking mob's guard harder than the Hihi'irokane Katana (16 and 25 per hit against 13); a guard break stays open 3 s (a boss 2.5 s) and the stunned mob stands still; on Hard bosses and elites have +50% health (Hardcore +100%) and bosses +25%
@@ -25,22 +25,22 @@ Client half (moved from sjw_client 0.8.1 in Round 12): Sekiro-style posture bar 
 Sengoku's own meter, posture bars above blocking mobs with the 破 guard-break mark and the 止 finisher mark, hiding of Sengoku's
 poise meter, the tanto tooltip (stealth multiplier, guard-break crit, finisher) and the real posture damage in Sengoku's «Posture
 Damage» tooltip line. These client parts are active only on the physical client; config keys postureBars / mobPostureBars are in
-config/sjw_fixes-client.toml.
+config/sj_mamoru_addon-client.toml.
 Source: the sengoku_jidai_world repo, module fixes (plus client parts from module client).
 '''
 displayTest = "IGNORE_ALL_VERSION"
 
 [[mixins]]
-config = "sjw_fixes.mixins.json"
+config = "sj_mamoru_addon.mixins.json"
 
-[[dependencies.sjw_fixes]]
+[[dependencies.sj_mamoru_addon]]
 modId = "neoforge"
 type = "required"
 versionRange = "[21.1,)"
 ordering = "NONE"
 side = "BOTH"
 
-[[dependencies.sjw_fixes]]
+[[dependencies.sj_mamoru_addon]]
 modId = "minecraft"
 type = "required"
 versionRange = "[1.21.1]"
@@ -48,7 +48,7 @@ ordering = "NONE"
 side = "BOTH"
 
 # The mixins target classes of this exact version (method names and call order were read from its bytecode).
-[[dependencies.sjw_fixes]]
+[[dependencies.sj_mamoru_addon]]
 modId = "sengoku"
 type = "required"
 versionRange = "[2.1.5]"
@@ -56,7 +56,7 @@ ordering = "NONE"
 side = "BOTH"
 
 # InBiomeConditionMixin wraps one call in this version's InBiomePlacementCondition.test (read from its bytecode).
-[[dependencies.sjw_fixes]]
+[[dependencies.sj_mamoru_addon]]
 modId = "lithostitched"
 type = "required"
 versionRange = "[1.8.1,)"

@@ -62,3 +62,22 @@ LimbDamage — в `limbdamage` (`dev`); навыки/боевые искусст
 - Проверка клиента: `prod-client-268-autotest-r12` — 17/17 PASS; в логе
   `Sengoku's Posture Damage tooltip...`, `Sengoku Jidai's own poise meter hidden, the posture
   bar draws instead`, созданы `sjw_fixes-client.toml` и `sjw_client-client.toml`.
+
+## Round 13 (2026-12-25): R8-5 — переименование в sj_mamoru_addon (0.21.0)
+
+- modid: `sjw_fixes` → **`sj_mamoru_addon`**; версия `0.21.0`; displayName `SJ Mamoru Addon`;
+  Java-пакет `io.github.ialexvoss.sjwfixes` → **`com.mamoru.sjmamoru`** (классы перенесены и
+  переименованы; main-класс `SjwFixes` сохранил имя).
+- ресурсы/конфиг/теги/язык:
+  - `sjw_fixes.mixins.json` → `sj_mamoru_addon.mixins.json` (package `com.mamoru.sjmamoru.mixin`);
+  - `assets/sjw_fixes/*` → `assets/sj_mamoru_addon/*`; `sjw_fixes.tooltip.*` → `sj_mamoru_addon.tooltip.*`;
+  - `data/sjw_fixes/*` → `data/sj_mamoru_addon/*`; function tags `minecraft:load/tick` → `sj_mamoru_addon:...`;
+  - HUD-слой `sjw_fixes:posture_bar` → `sj_mamoru_addon:posture_bar`;
+  - конфиг `config/sjw_fixes-client.toml` → `config/sj_mamoru_addon-client.toml`.
+- Все строковые константы `sjw_fixes` в скомпилированных классах и данных заменены (в т.ч.
+  `TargetRank.BOSSES/ELITES` → `sj_mamoru_addon:bosses|elites`); `limbdamage` уже читает свои теги,
+  `sjw_client` 0.9.0 от аддона не зависит.
+- Jar: `dist/sj_mamoru_addon-0.21.0.jar`, SHA-256
+  `af280f8e42482e1354700b8b656d4e8acee72c0d62b424d1b650a9940e8ec6a4` (122 874 байт);
+  старый `sjw_fixes-0.20.0-patched.jar` удалён из dist и TLauncher (бэкап в `_work`/`user-mod-backups`).
+- Проверка: autotest Round 13 на `sj_mamoru_addon-0.21.0.jar` — см. отчёт Round 13.

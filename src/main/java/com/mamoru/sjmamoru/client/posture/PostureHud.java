@@ -1,7 +1,7 @@
-package io.github.ialexvoss.sjwfixes.client.posture;
+package com.mamoru.sjmamoru.client.posture;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import io.github.ialexvoss.sjwfixes.client.SjwClientConfig;
+import com.mamoru.sjmamoru.client.SjwClientConfig;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 
 public final class PostureHud {
-   private static final ResourceLocation LAYER_ID = ResourceLocation.fromNamespaceAndPath("sjw_fixes", "posture_bar");
+   private static final ResourceLocation LAYER_ID = ResourceLocation.fromNamespaceAndPath("sj_mamoru_addon", "posture_bar");
 
    private PostureHud() {
    }

@@ -1,4 +1,4 @@
-package io.github.ialexvoss.sjwfixes.client.posture;
+package com.mamoru.sjmamoru.client.posture;
 
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;

@@ -1,8 +1,8 @@
-package io.github.ialexvoss.sjwfixes.client.combat;
+package com.mamoru.sjmamoru.client.combat;
 
-import io.github.ialexvoss.sjwfixes.SjwFixes;
-import io.github.ialexvoss.sjwfixes.client.posture.PostureClientState;
-import io.github.ialexvoss.sjwfixes.combat.WeaponPosture;
+import com.mamoru.sjmamoru.SjwFixes;
+import com.mamoru.sjmamoru.client.posture.PostureClientState;
+import com.mamoru.sjmamoru.combat.WeaponPosture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -22,7 +22,7 @@ public final class PostureDamageTooltip {
             announced = true;
             SjwFixes.LOG
                .info(
-                  "[sjw_fixes] Sengoku's Posture Damage tooltip shows the real posture damage of one hit ({}: {} instead of {})",
+                  "[sj_mamoru_addon] Sengoku's Posture Damage tooltip shows the real posture damage of one hit ({}: {} instead of {})",
                   new Object[]{stack.getItem(), real, sengoku}
                );
          }

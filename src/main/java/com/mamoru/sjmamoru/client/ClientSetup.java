@@ -1,9 +1,9 @@
-package io.github.ialexvoss.sjwfixes.client;
+package com.mamoru.sjmamoru.client;
 
-import io.github.ialexvoss.sjwfixes.client.combat.TantoTooltip;
-import io.github.ialexvoss.sjwfixes.client.posture.MobPostureRenderer;
-import io.github.ialexvoss.sjwfixes.client.posture.PostureBridge;
-import io.github.ialexvoss.sjwfixes.client.posture.PostureHud;
+import com.mamoru.sjmamoru.client.combat.TantoTooltip;
+import com.mamoru.sjmamoru.client.posture.MobPostureRenderer;
+import com.mamoru.sjmamoru.client.posture.PostureBridge;
+import com.mamoru.sjmamoru.client.posture.PostureHud;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.config.ModConfig.Type;
@@ -12,7 +12,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * Client half that used to live in sjw_client 0.8.1: Sekiro-style posture bars, mob posture
  * bars, the poise-meter hiding mixin and the posture/tanto tooltips.  Moved into
- * sj_mamoru_addon (runtime modid sjw_fixes until the R8-5 rename) in Round 12.
+ * sj_mamoru_addon (runtime modid sj_mamoru_addon until the R8-5 rename) in Round 12.
  */
 public final class ClientSetup {
    private ClientSetup() {

@@ -1,8 +1,8 @@
-package io.github.ialexvoss.sjwfixes.mixin;
+package com.mamoru.sjmamoru.mixin;
 
-import io.github.ialexvoss.sjwfixes.SjwFixes;
-import io.github.ialexvoss.sjwfixes.client.SjwClientConfig;
-import io.github.ialexvoss.sjwfixes.client.posture.PostureClientState;
+import com.mamoru.sjmamoru.SjwFixes;
+import com.mamoru.sjmamoru.client.SjwClientConfig;
+import com.mamoru.sjmamoru.client.posture.PostureClientState;
 import net.minecraft.client.gui.GuiGraphics;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -22,7 +22,7 @@ public abstract class SengokuPoiseMeterMixin {
       if ((Boolean)SjwClientConfig.POSTURE_BARS.get() && PostureClientState.fed()) {
          if (!sjw$announced) {
             sjw$announced = true;
-            SjwFixes.LOG.info("[sjw_fixes] Sengoku Jidai's own poise meter hidden, the posture bar draws instead");
+            SjwFixes.LOG.info("[sj_mamoru_addon] Sengoku Jidai's own poise meter hidden, the posture bar draws instead");
          }
 
          ci.cancel();

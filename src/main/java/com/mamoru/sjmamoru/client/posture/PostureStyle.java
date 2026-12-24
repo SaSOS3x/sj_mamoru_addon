@@ -1,10 +1,10 @@
-package io.github.ialexvoss.sjwfixes.client.posture;
+package com.mamoru.sjmamoru.client.posture;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
 public final class PostureStyle {
-   public static final ResourceLocation ATLAS = ResourceLocation.fromNamespaceAndPath("sjw_fixes", "textures/gui/posture_bar.png");
+   public static final ResourceLocation ATLAS = ResourceLocation.fromNamespaceAndPath("sj_mamoru_addon", "textures/gui/posture_bar.png");
    public static final int ATLAS_W = 256;
    public static final int ATLAS_H = 64;
    public static final int FRAME_W = 214;
