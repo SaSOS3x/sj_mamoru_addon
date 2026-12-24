@@ -49,3 +49,19 @@
   `a2276b392a6941b6a6fb7164b423191e7308d46d6ea80f12c1239783783afaa8`.
 - Тест клиента: autotest Round 12 17/17 PASS на раздельных jar; posture-миксины и tooltip
   подтверждены в `latest.log`.
+
+## Round 13 (2026-12-25): R8-5 — rename sjw_fixes → sj_mamoru_addon
+
+- modid/версия/пакет: `sj_mamoru_addon` 0.21.0, `com.mamoru.sjmamoru`, `SjwFixes`; конфиг
+  `sj_mamoru_addon.mixins.json`, `assets/sj_mamoru_addon/*`, `data/sj_mamoru_addon/*`,
+  `config/sj_mamoru_addon-client.toml`, `sj_mamoru_addon.tooltip.*`, `sj_mamoru_addon:posture_bar`.
+- В скомпилированных классах заменены все UTF8-константы `sjw_fixes` → `sj_mamoru_addon` и
+  `io/github/ialexvoss/sjwfixes` → `com/mamoru/sjmamoru`; пути классов переименованы; данные и
+  mcfunction-функции переименованы; `TargetRank` теги теперь `sj_mamoru_addon:bosses|elites`.
+- Jar: `dist/sj_mamoru_addon-0.21.0.jar`, SHA-256
+  `af280f8e42482e1354700b8b656d4e8acee72c0d62b424d1b650a9940e8ec6a4` (122 874 байт).
+- Backstab остаётся (`StealthCritCooldownManagerMixin`), клиентская логика Sengoku из sjw_client
+  остаётся в аддоне (`client/*`, 2 миксина).
+- Старый `sjw_fixes-0.20.0-patched.jar` выведен из сборки; в существующих мирах/конфигах
+  останется только предупреждение об отсутствии старого modid (контента, привязанного к
+  registry, у аддона нет), новые настройки — в `sj_mamoru_addon-client.toml`.
