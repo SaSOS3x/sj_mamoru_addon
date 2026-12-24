@@ -1,35 +1,43 @@
-# sj_mamoru_addon (бывший sjw_fixes) — различия и план
+# sj_mamoru_addon (бывший sjw_fixes) — различия и состояние
 
-Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon (ветка `mamoru`; `mai` — оригинал/база).
+Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon — `main` (baseline/default) + `dev`
+(разработка); ветки `mamoru` здесь нет.
 Текущий исходный jar: `sjw_fixes-0.20.0.jar` (SHA-256 `234af0201d316e861ff1177a75e5d33ad82adbdfb623509fe5ba92da70c7d303`).
 
-## Текущее состояние (Round 8, 2026-12-24)
+## Backstab остаётся здесь (решение пользователя, Round 11)
 
-- В Round 7 был пропатчен только один класс `sjw_fixes`:
-  `StealthCritCooldownManagerMixin` (backstab awareness + body yaw). Патч и отчёт —
-  `tools/work/addon-patches/`, `OLD_round7_backstab_*.md` рядом.
-- В Round 8 поставлена задача **R8-4/R8-5**: перенести фиксы, относящиеся только к Sengoku
-  Jidai, в `sengoku-jidai-neoforge` (ветка `mamoru`), относящиеся только к LimbDamage — в
-  `limbdamage` (ветка `mamoru`), а `sjw_fixes` переименовать в `sj_mamoru_addon` и оставить
-  в нём только кросс-модовый/собственный контент. Карта переноса — `CLASSIFICATION.md`.
-- **Пока перенос не завершён**, в игре остаётся пропатченный `sjw_fixes-0.20.0-patched.jar`
-  (на TLauncher/dist/server-native) как временный носитель backstab body-yaw/awareness.
-  После выполнения R8-4/R8-5 он будет заменён на `sj_mamoru_addon`.
+Backstab — это фикс **нашей логики** (аддона), поэтому он **не переносится** в оригинальный
+`sengoku-jidai-neoforge`, а остаётся в `sj_mamoru_addon` (`dev`):
 
-## Отличия Round 7 (временные, подлежат переносу)
+- `StealthCritCooldownManagerMixin` (`io.github.ialexvoss.sjwfixes.mixin`):
+  - `sjw$inCombat(Mob)`: `getTarget() != null || getLastHurtByMob() != null ||
+    getKillCredit() != null` → цель в бою (в т.ч. с союзником) не даёт backstab;
+  - `sjw$isBehind`: направление по `yBodyRot` (fallback `getYRot()`), а не `getYHeadRot()`;
+  - poise-broken моб исключён; `sjw$markStealth` → `GuardBreakCrit.markStealth`.
+- В `sengoku-jidai-neoforge` изменения `StealthCritCooldownManager`, `MeleeWeaponHitMixin`,
+  `KunaiEntity` **откачены к `main`** (Round 11): оригинал не содержит нашей
+  awareness/body-yaw логики.
+- Патченный jar (`sjw_fixes-0.20.0-patched.jar`, SHA-256
+  `8122a1e77f182c03bec6ac9067af9027a43a8e09e074021739839432e0c9ea86`) — текущий временный
+  носитель backstab-фикса; исходник и патч добавлены в `dev`:
+  - `src/main/java/io/github/ialexvoss/sjwfixes/mixin/StealthCritCooldownManagerMixin.java`
+  - `patches/sjw_fixes-0.20.0-backstab.patch`
+  - `dist/sjw_fixes-0.20.0-patched.jar`
 
-1. **Backstab только по цели вне боя.** `sjw$inCombat`: `getTarget() != null ||
-   getLastHurtByMob() != null || getKillCredit() != null` → stealth-крит запрещён, если цель
-   в бою (в т.ч. с союзником) или уже получала урон. Это исправление Sengoku Jidai —
-   должно уйти в `sengoku-jidai-neoforge`.
-2. **Направление по телу (`yBodyRot`) вместо `getYHeadRot()`** — исправление Sengoku Jidai
-   (корова/животное с повёрнутой головой больше не получает backstab) — должно уйти в
-   `sengoku-jidai-neoforge` (`StealthCritCooldownManager`/`MeleeWeaponHitMixin`).
-3. В `sengoku-jidai-neoforge` уже добавлен `StealthCritCooldownManager.isInCombatOrAware` и
-   его использование в `MeleeWeaponHitMixin`/`KunaiEntity`; body-yaw проверка пока только в
-   пропатченном `sjw_fixes`.
+## Остальные отличия от sjw_fixes 0.20.0
 
-## Что остаётся в sj_mamoru_addon
+- `MobLimbHealing`/теги `bosses|elites`: **перенесены в `limbdamage`** (`dev`, `e6466a0`):
+  LimbDamage теперь читает `limbdamage:bosses|elites` и не зависит от sjw_fixes.
+- Backstab-логика уже в этом аддоне (не в sengoku) — см. выше.
+- Остальные фиксы `sjw_fixes` 0.20.0 (posture, guard-break, spawner, Ramie, WarmWater,
+  worldgen-кэши, DH LOD, боевой ребаланс) пока в аддоне; план переноса single-mod фиксов —
+  `CLASSIFICATION.md`, задача R8-4 (осталось).
+- Переименование `sjw_fixes` → `sj_mamoru_addon` (modid/пакет/ресурсы) — задача R8-5,
+  пока не выполнено: в игре/сборке используется modid `sjw_fixes` и пропатченный jar.
 
-См. `CLASSIFICATION.md`: `posture` сетевой мост к `sjw_client`, `DhThinWood` (Distant Horizons),
-возможно часть worldgen-кэшей и боевого ребаланса (проверить по задачам R8-4/R8-5).
+## Что остаётся в аддоне (целевая картина)
+
+`sj_mamoru_addon` — ванильный/общий слой: собственный контент, ребаланс ванильного поведения,
+кросс-модовые связки (posture network для `sjw_client`, DH LOD), **backstab/stealth-логика**.
+Фиксы, относящиеся только к Sengoku Jidai, — в `sengoku-jidai-neoforge` (`mamoru`); только к
+LimbDamage — в `limbdamage` (`dev`); навыки/боевые искусства — в `sjw_skills` (`dev`).

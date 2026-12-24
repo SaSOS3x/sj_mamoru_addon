@@ -1,8 +1,8 @@
 # sjw_fixes 0.20.0 → sj_mamoru_addon: карта переноса фиксов
 
-Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon (ветка `mamoru`).
+Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon (`main` + `dev`; ветки `mamoru` нет).
 Цель: фиксы, относящиеся только к Sengoku Jidai, перенести в `sengoku-jidai-neoforge`
-(ветка `mamoru`), относящиеся только к LimbDamage — в `limbdamage` (ветка `mamoru`).
+(ветка `mamoru`), относящиеся только к LimbDamage — в `limbdamage` (ветка `dev`).
 В `sj_mamoru_addon` остаётся только кросс-модовое/собственное содержимое аддона.
 
 Это **план переноса**; статус задач — в `ROUND8_FIX_REPORT.md` (R8-4…R8-6).
@@ -23,7 +23,6 @@
 | `ShinobiAmbushGoalMixin` | `ShinobiAmbushGoal` | фикс AI → sengoku |
 | `ShinobiLordCombatGoalMixin` | `ShinobiLordCombatGoal` | фикс AI → sengoku |
 | `SkeletonShieldBlockGoalMixin` | `SkeletonShieldBlockGoal` | фикс AI → sengoku |
-| `StealthCritCooldownManagerMixin` | `StealthCritCooldownManager` | backstab: body yaw + цель вне боя. Часть уже в оригинале (`isInCombatOrAware`), body yaw перенести в sengoku → sengoku |
 | `WarmWaterSystemMixin` | `WarmWaterSystem` | фикс системы тёплой воды → sengoku |
 | `WeaponBlockGoalAccessor` | `WeaponBlockGoal` | доступ к posture-полям → sengoku |
 | `WeaponBlockGoalMixin` | `WeaponBlockGoal` | фикс парирования/стойки → sengoku |
@@ -52,11 +51,22 @@
 | `data/sjw_fixes/function/boss_hp*`, `data/minecraft/tags/function/{load,tick}.json` | скейлинг HP боссов Sengoku — перенести в sengoku |
 | `data/sjw_fixes/tags/entity_type/{bosses,elites}.json` | **нужны LimbDamage** (`MobLimbHealing` читает `sjw_fixes:bosses/elites`) → перенести теги в `limbdamage` и переключить чтение на `limbdamage:bosses/elites` (или поддержать оба) |
 
-## 4. Что уже сделано в Round 7/8 для backstab
+## 4. Backstab остаётся в `sj_mamoru_addon` (решение пользователя, Round 11)
 
-- `sengoku`: `StealthCritCooldownManager.isInCombatOrAware`, `MeleeWeaponHitMixin`, `KunaiEntity` — глобальная проверка «цель в бою».
-- `sjw_fixes` (патченный jar): `sjw$onlyFromBehind` — `sjw$inCombat` + `sjw$isBehind` по `yBodyRot`.
-- **Осталось (R8-4):** перенести body-yaw/`inCombat` в `sengoku` (`StealthCritCooldownManager`/`MeleeWeaponHitMixin`), после чего `sjw_fixes`-миксин для backstab станет не нужен; в `sj_mamoru_addon` его не оставлять.
+Backstab — это фикс **нашей логики** (аддона), поэтому он не переносится в оригинальный
+`sengoku-jidai-neoforge`, а остаётся в `sj_mamoru_addon` (`dev`):
+
+- `StealthCritCooldownManagerMixin` (класс `io.github.ialexvoss.sjwfixes.mixin`):
+  - `sjw$inCombat(Mob)`: `getTarget()/getLastHurtByMob()/getKillCredit()` → цель в бою не даёт
+    backstab;
+  - `sjw$isBehind`: направление по `yBodyRot` (fallback `getYRot()`), а не `getYHeadRot()`;
+  - poise-broken моб исключён; `sjw$markStealth` → `GuardBreakCrit.markStealth`.
+- В `sengoku-jidai-neoforge` (`mamoru`) изменения `StealthCritCooldownManager`,
+  `MeleeWeaponHitMixin`, `KunaiEntity` **откачены к `main`** (Round 11): оригинал не содержит
+  нашей awareness/body-yaw логики.
+- В `limbdamage` backstab не участвует; теги `bosses|elites` перенесены в `limbdamage` отдельно.
+- Временный носитель до R8-5: `sjw_fixes-0.20.0-patched.jar`; исходник/патч — в
+  `tools/work/addon-patches/` и в репозитории `sj_mamoru_addon` (`dev`).
 
 ## 5. Теги/зависимости, которые надо поправить при переименовании
 

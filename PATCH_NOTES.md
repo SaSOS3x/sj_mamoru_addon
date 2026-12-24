@@ -1,29 +1,37 @@
 # sj_mamoru_addon (бывший sjw_fixes) — патч-ноут
 
-Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon. Ветка `mamoru` — отличия от оригинала;
-`mai` — база/оригинал (не перезаписывается).
+Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon — `main` (baseline/default) + `dev`
+(разработка); ветки `mamoru` здесь нет.
 
-## Round 7 (временный патч, подлежит переносу в sengoku-jidai-neoforge)
+## Round 11 (2026-12-24): backstab остаётся в аддоне
 
-`sjw_fixes-0.20.0-patched.jar` (SHA-256 `8122a1e77f182c03bec6ac9067af9027a43a8e09e074021739839432e0c9ea86`):
-единственный изменённый класс — `io.github.ialexvoss.sjwfixes.mixin.StealthCritCooldownManagerMixin`:
+- Backstab (body yaw + цель вне боя + poise) **остаётся в `sj_mamoru_addon`**; из
+  `sengoku-jidai-neoforge` (`mamoru`) он откачен к оригиналу (`main`).
+- В `dev` добавлены:
+  - `src/main/java/io/github/ialexvoss/sjwfixes/mixin/StealthCritCooldownManagerMixin.java`
+    (пропатченный класс);
+  - `patches/sjw_fixes-0.20.0-backstab.patch`;
+  - `dist/sjw_fixes-0.20.0-patched.jar` (SHA-256
+    `8122a1e77f182c03bec6ac9067af9027a43a8e09e074021739839432e0c9ea86`);
+  - README (English + Russian) исправлен: backstab остаётся здесь.
+- `dist/sjw_fixes-0.20.0-patched.jar` — временный носитель до переименования modid в
+  `sj_mamoru_addon` (R8-5).
+- LimbDamage-теги `bosses|elites` уже перенесены в `limbdamage` (`dev`, `e6466a0`).
 
-- добавлена проверка `sjw$inCombat(Mob)` (target / lastHurtByMob / killCredit) — backstab
-  запрещён для цели в бою;
-- `sjw$isBehind` считает направление по `yBodyRot` (fallback `getYRot()`) вместо `getYHeadRot()`.
+## Round 7 (исторический патч backstab — теперь закреплён в аддоне)
 
-Патч/дифф/исходник: `tools/work/addon-patches/{diff,source}/...`; бэкап оригинала —
-`tools/work/user-mod-backups-2026-12-24/sjw_fixes-0.20.0.jar`.
+`sjw_fixes-0.20.0-patched.jar`: единственный изменённый класс —
+`StealthCritCooldownManagerMixin`:
+- `sjw$inCombat(Mob)` (target / lastHurtByMob / killCredit) — backstab запрещён для цели в бою;
+- `sjw$isBehind` — направление по `yBodyRot` (fallback `getYRot()`) вместо `getYHeadRot()`.
 
-## Round 8 — план
+Патч/дифф/исходник: `tools/work/addon-patches/{diff,source}/...` и `dev`-ветка репозитория;
+бэкап оригинала — `tools/work/user-mod-backups-2026-12-24/sjw_fixes-0.20.0.jar`.
 
-1. **R8-4**: перенести backstab awareness/body-yaw в `sengoku-jidai-neoforge` (ветка `mamoru`),
-   затем убрать `StealthCritCooldownManagerMixin` из аддона. Перенести остальные single-mod
-   фиксы по `CLASSIFICATION.md`.
-2. **R8-5**: переименовать проект/мод `sjw_fixes` → `sj_mamoru_addon`; в `mamoru`-ветке
-   оставить только кросс-модовый/собственный контент, обновить `neoforge.mods.toml`,
-   `mixins.json`, пакет/ресурсы/теги/язык; собрать jar и проверить загрузку.
-3. Теги `sjw_fixes:bosses|elites`, которые читает LimbDamage, перенести в `limbdamage`
-   (R8-4) — иначе после удаления sjw_fixes LimbDamage потеряет тиры лечения.
+## Осталось
 
-Статус и результаты — в `ROUND8_FIX_REPORT.md` (раздел задач R8-4/R8-5).
+- **R8-4 (осталось):** перенести remaining single-mod фиксы по `CLASSIFICATION.md` в
+  `sengoku-jidai-neoforge` (`mamoru`) / `limbdamage` (`dev`).
+- **R8-5:** переименовать `sjw_fixes` → `sj_mamoru_addon` (modid/пакет/ресурсы), собрать новый
+  jar, проверить на клиенте/сервере.
+- **R8-6:** `sjw_skills` — код не менялся.
