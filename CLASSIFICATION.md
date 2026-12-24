@@ -1,8 +1,8 @@
 # sjw_fixes 0.20.0 → sj_mamoru_addon: карта переноса фиксов
 
-Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon (ветка `mamoru`).
+Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon (`main` + `dev`; ветки `mamoru` нет).
 Цель: фиксы, относящиеся только к Sengoku Jidai, перенести в `sengoku-jidai-neoforge`
-(ветка `mamoru`), относящиеся только к LimbDamage — в `limbdamage` (ветка `mamoru`).
+(ветка `mamoru`), относящиеся только к LimbDamage — в `limbdamage` (ветка `dev`).
 В `sj_mamoru_addon` остаётся только кросс-модовое/собственное содержимое аддона.
 
 Это **план переноса**; статус задач — в `ROUND8_FIX_REPORT.md` (R8-4…R8-6).
@@ -52,11 +52,12 @@
 | `data/sjw_fixes/function/boss_hp*`, `data/minecraft/tags/function/{load,tick}.json` | скейлинг HP боссов Sengoku — перенести в sengoku |
 | `data/sjw_fixes/tags/entity_type/{bosses,elites}.json` | **нужны LimbDamage** (`MobLimbHealing` читает `sjw_fixes:bosses/elites`) → перенести теги в `limbdamage` и переключить чтение на `limbdamage:bosses/elites` (или поддержать оба) |
 
-## 4. Что уже сделано в Round 7/8 для backstab
+## 4. Что уже сделано в Round 7/8/9 для backstab
 
 - `sengoku`: `StealthCritCooldownManager.isInCombatOrAware`, `MeleeWeaponHitMixin`, `KunaiEntity` — глобальная проверка «цель в бою».
 - `sjw_fixes` (патченный jar): `sjw$onlyFromBehind` — `sjw$inCombat` + `sjw$isBehind` по `yBodyRot`.
-- **Осталось (R8-4):** перенести body-yaw/`inCombat` в `sengoku` (`StealthCritCooldownManager`/`MeleeWeaponHitMixin`), после чего `sjw_fixes`-миксин для backstab станет не нужен; в `sj_mamoru_addon` его не оставлять.
+- **Round 9 (R8-4):** body-yaw/`inCombat`/poise перенесены в `sengoku` (`StealthCritCooldownManager.isBehindTarget` + `tryConsume`, `MeleeWeaponHitMixin`, `KunaiEntity`; коммит `ff4bdabb`). `sjw_fixes`-миксин для backstab больше не нужен; удалить его при сборке `sj_mamoru_addon`.
+- **Round 9 (R8-4):** LimbDamage получил собственные теги `limbdamage:bosses|elites` и больше не читает `sjw_fixes:*` (limbdamage `dev`, `e6466a0`).
 
 ## 5. Теги/зависимости, которые надо поправить при переименовании
 

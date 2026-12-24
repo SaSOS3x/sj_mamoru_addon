@@ -1,10 +1,9 @@
-﻿# sj_mamoru_addon — ветка mamoru
+﻿# sj_mamoru_addon — dev
 
-Бывший `sjw_fixes` (0.20.0). Ветка `mamoru` — отличия от оригинала; `mai` — база/оригинал
-(заливается пользователем/из исходного репозитория).
+Бывший `sjw_fixes` (0.20.0). `main` — baseline/default, `dev` — разработка; ветки `mamoru` здесь нет.
 
-Сейчас здесь лежит план переноса (`CLASSIFICATION.md`) и различия Round 7. Код аддона будет
-добавлен после задач R8-4/R8-5: фиксы, относящиеся только к Sengoku Jidai, уходят в
-`sengoku-jidai-neoforge`; относящиеся только к LimbDamage — в `limbdamage`; в аддоне
-остаётся кросс-модовый/собственный контент. `sjw_fixes`-миксины из 0.20.0 перечислены в
-`CLASSIFICATION.md`.
+Сейчас здесь лежит план переноса (`CLASSIFICATION.md`) и различия. В Round 9 backstab
+(awareness + body yaw) перенесён в `sengoku-jidai-neoforge` (ветка `mamoru`), а LimbDamage
+получил собственные теги `limbdamage:bosses|elites`. В аддоне остаётся только
+кросс-модовый/собственный контент; переименование `sjw_fixes` → `sj_mamoru_addon` и
+сборка нового jar — задача R8-5.

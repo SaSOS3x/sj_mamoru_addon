@@ -1,9 +1,17 @@
 # sj_mamoru_addon (бывший sjw_fixes) — патч-ноут
 
-Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon. Ветка `mamoru` — отличия от оригинала;
-`mai` — база/оригинал (не перезаписывается).
+Репозиторий: https://github.com/SaSOS3x/sj_mamoru_addon — `main` (default) + `dev`
+(разработка); ветки `mamoru` здесь нет.
 
-## Round 7 (временный патч, подлежит переносу в sengoku-jidai-neoforge)
+## Round 9 (R8-4, частично)
+
+- Backstab body-yaw/inCombat перенесены в `sengoku-jidai-neoforge` (`ff4bdabb`, ветка
+  `mamoru`); `sjw_fixes`-миксин `StealthCritCooldownManagerMixin` больше не нужен — удалить
+  при переименовании/сборке аддона.
+- LimbDamage теги `bosses|elites` теперь свои (`limbdamage:bosses|elites`), зависимость от
+  sjw_fixes снята (limbdamage `dev`, `e6466a0`).
+
+## Round 7 (временный патч; теперь перенесён в оригинал)
 
 `sjw_fixes-0.20.0-patched.jar` (SHA-256 `8122a1e77f182c03bec6ac9067af9027a43a8e09e074021739839432e0c9ea86`):
 единственный изменённый класс — `io.github.ialexvoss.sjwfixes.mixin.StealthCritCooldownManagerMixin`:
@@ -15,15 +23,12 @@
 Патч/дифф/исходник: `tools/work/addon-patches/{diff,source}/...`; бэкап оригинала —
 `tools/work/user-mod-backups-2026-12-24/sjw_fixes-0.20.0.jar`.
 
-## Round 8 — план
+## Round 8/9 — план
 
-1. **R8-4**: перенести backstab awareness/body-yaw в `sengoku-jidai-neoforge` (ветка `mamoru`),
-   затем убрать `StealthCritCooldownManagerMixin` из аддона. Перенести остальные single-mod
-   фиксы по `CLASSIFICATION.md`.
-2. **R8-5**: переименовать проект/мод `sjw_fixes` → `sj_mamoru_addon`; в `mamoru`-ветке
+1. **R8-4 (осталось):** перенести остальные single-mod фиксы по `CLASSIFICATION.md`
+   (posture, guard-break crit, spawner-фиксы, Ramie, боевые фичи и т.д.) в
+   `sengoku-jidai-neoforge` (ветка `mamoru`).
+2. **R8-5:** переименовать проект/мод `sjw_fixes` → `sj_mamoru_addon`; в `dev`-ветке
    оставить только кросс-модовый/собственный контент, обновить `neoforge.mods.toml`,
-   `mixins.json`, пакет/ресурсы/теги/язык; собрать jar и проверить загрузку.
-3. Теги `sjw_fixes:bosses|elites`, которые читает LimbDamage, перенести в `limbdamage`
-   (R8-4) — иначе после удаления sjw_fixes LimbDamage потеряет тиры лечения.
-
-Статус и результаты — в `ROUND8_FIX_REPORT.md` (раздел задач R8-4/R8-5).
+   `mixins.json`, пакет/ресурсы/теги/язык; собрать jar и проверить загрузку/тестовым сервером.
+3. `sjw_fixes`-миксин `StealthCritCooldownManagerMixin` удалить (его логика уже в оригинале).
