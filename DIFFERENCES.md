@@ -41,3 +41,24 @@ Backstab — это фикс **нашей логики** (аддона), поэ�
 кросс-модовые связки (posture network для `sjw_client`, DH LOD), **backstab/stealth-логика**.
 Фиксы, относящиеся только к Sengoku Jidai, — в `sengoku-jidai-neoforge` (`mamoru`); только к
 LimbDamage — в `limbdamage` (`dev`); навыки/боевые искусства — в `sjw_skills` (`dev`).
+
+## Round 12 (2026-12-25): клиентская логика Sengoku Jidai из sjw_client (R8-8)
+
+- Из `sjw_client` 0.8.1 в аддон перенесены клиентские части, относящиеся к Sengoku Jidai:
+  `posture/*` (PostureBridge, PostureClientState, PostureHud, PostureStyle, MobPostureRenderer,
+  SengokuPose), `combat/{PostureDamageTooltip,TantoTooltip}`, миксины `SengokuPoiseMeterMixin`
+  и `SengokuPostureTooltipMixin`, конфиг `postureBars`/`mobPostureBars`, текстура
+  `posture_bar.png`, lang-ключи тултипов и регистрация HUD/событий.
+- В аддоне: пакеты `io.github.ialexvoss.sjwfixes.client.*`, `ClientSetup` (вызывается из
+  `SjwFixes` при `FMLEnvironment.dist.isClient()`), миксины добавлены в `sjw_fixes.mixins.json`
+  (секция `client`), `assets/sjw_fixes/*`, `config/sjw_fixes-client.toml`. Серверная часть
+  posture (`PostureNet`, `PlayerPostureWatch`) осталась в `SjwFixes` без изменений.
+- `sjw_client` 0.9.0 теперь содержит только Distant Horizons + Chunky (`modes/*`, `pregen/*`,
+  `DhCurvedQuadMergeMixin`, `MinecraftRenderMixin`, ключи `detailMode`/`naturalHorizon`).
+  Подробности — в `DIFFERENCES.md` репозитория `sjw_client` (`dev`).
+- Jar аддона: `dist/sjw_fixes-0.20.0-patched.jar`, SHA-256
+  `a2276b392a6941b6a6fb7164b423191e7308d46d6ea80f12c1239783783afaa8` (backstab + клиентские
+  классы; runtime modid пока `sjw_fixes`).
+- Проверка клиента: `prod-client-268-autotest-r12` — 17/17 PASS; в логе
+  `Sengoku's Posture Damage tooltip...`, `Sengoku Jidai's own poise meter hidden, the posture
+  bar draws instead`, созданы `sjw_fixes-client.toml` и `sjw_client-client.toml`.

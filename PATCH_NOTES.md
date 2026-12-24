@@ -35,3 +35,17 @@
 - **R8-5:** переименовать `sjw_fixes` → `sj_mamoru_addon` (modid/пакет/ресурсы), собрать новый
   jar, проверить на клиенте/сервере.
 - **R8-6:** `sjw_skills` — код не менялся.
+
+## Round 12 (2026-12-25): клиентская логика Sengoku из sjw_client
+
+- Перенесены в аддон: `client/posture/*` (6 классов), `client/combat/{PostureDamageTooltip,
+  TantoTooltip}`, миксины `SengokuPoiseMeterMixin`, `SengokuPostureTooltipMixin`, конфиг
+  `postureBars`/`mobPostureBars`, текстура и lang-ключи `sjw_fixes.tooltip.tanto.*`.
+- `SjwFixes` теперь принимает `ModContainer` и при `dist.isClient()` вызывает
+  `client.ClientSetup.register(container)`; серверная часть не изменилась.
+- `sjw_fixes.mixins.json`: добавлена секция `client` с двумя миксинами.
+- `sjw_client` 0.9.0 = только DH + Chunky; старый `sjw_client-0.8.1.jar` удалить.
+- Jar: `dist/sjw_fixes-0.20.0-patched.jar`, SHA-256
+  `a2276b392a6941b6a6fb7164b423191e7308d46d6ea80f12c1239783783afaa8`.
+- Тест клиента: autotest Round 12 17/17 PASS на раздельных jar; posture-миксины и tooltip
+  подтверждены в `latest.log`.
