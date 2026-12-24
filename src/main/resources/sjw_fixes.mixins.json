@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.ialexvoss.sjwfixes.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AdjustableBeardRegistryMixin",
+    "BeardifierCellMixin",
+    "BloodSprayManagerMixin",
+    "ClanSamuraiEliteMixin",
+    "CropBlockInvoker",
+    "DhThinWoodMixin",
+    "InBiomeConditionMixin",
+    "LivingEntityBlockingMixin",
+    "LivingEntityEquipmentInvoker",
+    "LivingEntityReentrantHurtMixin",
+    "MobBrokenPoiseStillMixin",
+    "PlayerAttackMixin",
+    "PostureComponentMixin",
+    "PostureHandlerAccessor",
+    "PostureOverridesMixin",
+    "RamieCropBlockMixin",
+    "SengokuPatrolSpawnerMixin",
+    "SengokuSpawnSearchMixin",
+    "SengokuTickSpawnMixin",
+    "ShinobiAmbushGoalMixin",
+    "ShinobiLordCombatGoalMixin",
+    "SkeletonShieldBlockGoalMixin",
+    "StealthCritCooldownManagerMixin",
+    "TantoBreakEffectsMixin",
+    "WarmWaterSystemMixin",
+    "WeaponBlockGoalAccessor",
+    "WeaponBlockGoalMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "SengokuPoiseMeterMixin",
+    "SengokuPostureTooltipMixin"
+  ]
+}
