@@ -45,7 +45,9 @@ moved to those repositories.
 
 ## Notes
 
-- `sjw_fixes`-era backstab/awareness rules now live in `sengoku-jidai-neoforge` (`mamoru`).
+- **Backstab/awareness fixes stay in this addon** (`dev`, `StealthCritCooldownManagerMixin`:
+  body yaw + target must be out of combat + poise check). They are addon logic, not a
+  Sengoku Jidai core fix; `sengoku-jidai-neoforge` does not contain them.
 - Boss/elite tags used by LimbDamage now live in `limbdamage` (`dev`).
 - Made by Mamoru. See `DIFFERENCES.md` and `PATCH_NOTES.md` for the current diff from the
   original `sjw_fixes` 0.20.0.

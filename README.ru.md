@@ -45,6 +45,8 @@ Distant Horizons. Чистые фиксы Sengoku Jidai и LimbDamage перен
 
 ## Примечания
 
-- Backstab/осведомлённость из `sjw_fixes` теперь живут в `sengoku-jidai-neoforge` (`mamoru`).
+- **Backstab/осведомлённость остаются в этом аддоне** (`dev`, `StealthCritCooldownManagerMixin`:
+  body yaw + цель вне боя + проверка poise). Это логика аддона, а не фикс ядра Sengoku Jidai;
+  в `sengoku-jidai-neoforge` её нет.
 - Теги боссов/элит, нужные LimbDamage, теперь в `limbdamage` (`dev`).
 - Автор: Mamoru. Текущие отличия от `sjw_fixes` 0.20.0 — в `DIFFERENCES.md`/`PATCH_NOTES.md`.
