@@ -1,0 +1,65 @@
+--- a/io/github/ialexvoss/sjwfixes/mixin/StealthCritCooldownManagerMixin.java
++++ b/io/github/ialexvoss/sjwfixes/mixin/StealthCritCooldownManagerMixin.java
+@@ -17,11 +17,23 @@
+ public abstract class StealthCritCooldownManagerMixin {
+    @Unique
+    private static boolean sjw$announced;
++   @Unique
++   private static boolean sjw$announcedCombat;
+ 
+    @Inject(method = "tryConsume(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/entity/LivingEntity;J)Z", at = @At("HEAD"), cancellable = true)
+    private void sjw$onlyFromBehind(Player player, LivingEntity target, long cooldownTicks, CallbackInfoReturnable<Boolean> cir) {
+       if (player != null && target != null) {
+-         if (player.level().isClientSide() || target instanceof Mob mob && WeaponBlockGoal.isPoiseBroken(mob)) {
++         // A backstab is a stealth hit, so the target must not be fighting at all, not merely not fighting this
++         // player: getTarget() is who it is chasing (a co-op partner counts), getLastHurtByMob() is its last attacker,
++         // and getKillCredit() also covers the last player that hurt it (1.21.1 has no public getLastHurtByPlayer();
++         // the field is protected and getKillCredit() returns it when set). A guard-broken mob is still excluded.
++         if (player.level().isClientSide() || target instanceof Mob mob && (WeaponBlockGoal.isPoiseBroken(mob) || sjw$inCombat(mob))) {
++            if (target instanceof Mob mob && !player.level().isClientSide() && sjw$inCombat(mob) && !sjw$announcedCombat) {
++               sjw$announcedCombat = true;
++               SjwFixes.LOG
++                  .info("[sjw_fixes] stealth: a target that is already in combat (a target, a recent attacker or a recent player attacker) no longer counts as a backstab; first: {}", mob.getType());
++            }
++
+             cir.setReturnValue(false);
+          } else if (!sjw$isBehind(player, target)) {
+             if (!sjw$announced) {
+@@ -42,12 +54,25 @@
+    }
+ 
+    @Unique
++   private static boolean sjw$inCombat(Mob mob) {
++      return mob.getTarget() != null || mob.getLastHurtByMob() != null || mob.getKillCredit() != null;
++   }
++
++   @Unique
+    private static boolean sjw$isBehind(Player player, LivingEntity target) {
+       double dx = player.getX() - target.getX();
+       double dz = player.getZ() - target.getZ();
+-      float yaw = target.getYHeadRot() * (float) (Math.PI / 180.0);
++      // Which way the target's body faces, not where its head happens to look: a mob can swivel its head towards the
++      // player while its body and hitbox still face away (a grazing cow turns its head, not its body). yBodyRot is
++      // the body rotation the model and the hitbox are rendered with; getYRot() is the fallback for non-mobs.
++      float yaw = sjw$facingYaw(target) * (float)(Math.PI / 180.0);
+       double forwardX = -Mth.sin(yaw);
+       double forwardZ = Mth.cos(yaw);
+       return dx * forwardX + dz * forwardZ < 0.0;
+    }
++
++   @Unique
++   private static float sjw$facingYaw(LivingEntity target) {
++      return target instanceof Mob ? target.yBodyRot : target.getYRot();
++   }
+ }
+--- a/META-INF/neoforge.mods.toml
++++ b/META-INF/neoforge.mods.toml
+@@ -4,7 +4,7 @@
+ 
+ [[mods]]
+ modId = "sjw_fixes"
+-version = "0.19.1"
++version = "0.20.0"
+ displayName = "SJW Fixes"
+ authors = "Mamoru"
+ description = '''
